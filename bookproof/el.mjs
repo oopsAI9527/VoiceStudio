@@ -1,0 +1,11 @@
+import fs from 'node:fs'; import { ElevenLabsClient } from '@elevenlabs/elevenlabs-js';
+const [,, vid, sample] = process.argv; const c = new ElevenLabsClient({ baseUrl: 'http://127.0.0.1:3900/elevenlabs', apiKey: 'local', timeoutInSeconds: 1200 });
+const step = async (n, f) => { try { console.log('PROOF js', n, 'ok', JSON.stringify(await f())?.slice(0, 300)); } catch (e) { console.log('PROOF js', n, 'FAILED', e?.name, String(e?.message).slice(0, 400).replaceAll('\n', ' ')); } };
+const all = async (s) => { const b = []; for await (const x of s) b.push(x); return Buffer.concat(b); };
+await step('voices.search', async () => (await c.voices.search()).voices.map((v) => v.voiceId));
+await step('models.list', async () => (await c.models.list()).length);
+await step('tts.convert', async () => { const b = await all(await c.textToSpeech.convert(vid, { text: 'The library opens at nine in the morning.', modelId: 'eleven_multilingual_v2', outputFormat: 'mp3_44100_128' })); fs.writeFileSync('js.mp3', b); return b.length; });
+await step('tts.stream', async () => (await all(await c.textToSpeech.stream(vid, { text: 'My brother buys bread.', modelId: 'eleven_flash_v2_5', outputFormat: 'pcm_16000' }))).length);
+await step('tts.convertWithTimestamps', async () => (await c.textToSpeech.convertWithTimestamps(vid, { text: 'Good morning.' })).alignment?.characters?.join(''));
+await step('stt.convert', async () => (await c.speechToText.convert({ file: fs.createReadStream(sample), modelId: 'scribe_v1' })).text);
+await step('history.list', async () => (await c.history.list({ pageSize: 2 })).history.length);
