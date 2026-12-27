@@ -11,6 +11,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { os: ubuntu-22.04, engine: supertonic3, family: cpu }
+          - { os: windows-2022, engine: supertonic3, family: cpu }
+          - { os: macos-15, engine: supertonic3, family: cpu }
+          - { os: ubuntu-22.04, engine: pockettts, family: cpu }
+          - { os: windows-2022, engine: pockettts, family: cpu }
+          - { os: macos-15, engine: pockettts, family: cpu }
+          - { os: ubuntu-22.04, engine: cohere-transcribe, family: cpu }
+          - { os: windows-2022, engine: cohere-transcribe, family: cpu }
+          - { os: macos-15, engine: cohere-transcribe, family: cpu }
+          - { os: ubuntu-22.04, engine: cohere-transcribe, family: cuda }
+          - { os: windows-2022, engine: cohere-transcribe, family: cuda }
+          - { os: ubuntu-22.04, engine: qwen3-tts, family: cuda }
+          - { os: windows-2022, engine: qwen3-tts, family: cuda }
           - { os: ubuntu-22.04, engine: voxcpm2, family: cpu }
           - { os: windows-2022, engine: voxcpm2, family: cpu }
           - { os: macos-15, engine: voxcpm2, family: cpu }
