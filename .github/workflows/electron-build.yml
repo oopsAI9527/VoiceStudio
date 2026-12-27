@@ -30,7 +30,7 @@ jobs:
           uv python install 3.10 3.11 3.12
           uv venv -q --no-project --python 3.11 "$RUNNER_TEMP/drv"
           if [ "$RUNNER_OS" = Windows ]; then PY="$RUNNER_TEMP/drv/Scripts/python.exe"; H=/c/Windows/System32/drivers/etc/hosts; else PY="$RUNNER_TEMP/drv/bin/python"; H=/etc/hosts; fi
-          uv pip install -q --python "$PY" starlette httpx platformdirs psutil pyyaml pydantic huggingface_hub numpy
+          uv pip install -q --python "$PY" starlette httpx platformdirs psutil pyyaml pydantic huggingface_hub numpy torch torchaudio soundfile
           for h in github.com codeload.github.com pypi.org files.pythonhosted.org download.pytorch.org download-r2.pytorch.org; do
             if [ "$RUNNER_OS" = Windows ]; then echo "127.0.0.1 $h" >> "$H"; else echo "127.0.0.1 $h" | sudo tee -a "$H" >/dev/null; fi; done
           for u in https://codeload.github.com https://pypi.org https://files.pythonhosted.org https://download.pytorch.org; do curl -s -m 8 -o /dev/null "$u" && echo "PROOF NOT BLOCKED $u" || echo "PROOF blocked $u"; done
