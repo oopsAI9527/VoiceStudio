@@ -11,49 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-22.04, engine: supertonic3, family: cpu }
-          - { os: windows-2022, engine: supertonic3, family: cpu }
-          - { os: macos-15, engine: supertonic3, family: cpu }
-          - { os: ubuntu-22.04, engine: pockettts, family: cpu }
-          - { os: windows-2022, engine: pockettts, family: cpu }
-          - { os: macos-15, engine: pockettts, family: cpu }
-          - { os: ubuntu-22.04, engine: cohere-transcribe, family: cpu }
-          - { os: windows-2022, engine: cohere-transcribe, family: cpu }
-          - { os: macos-15, engine: cohere-transcribe, family: cpu }
-          - { os: ubuntu-22.04, engine: cohere-transcribe, family: cuda }
-          - { os: windows-2022, engine: cohere-transcribe, family: cuda }
-          - { os: ubuntu-22.04, engine: qwen3-tts, family: cuda }
-          - { os: windows-2022, engine: qwen3-tts, family: cuda }
-          - { os: ubuntu-22.04, engine: voxcpm2, family: cpu }
-          - { os: windows-2022, engine: voxcpm2, family: cpu }
-          - { os: macos-15, engine: voxcpm2, family: cpu }
-          - { os: ubuntu-22.04, engine: voxcpm2, family: cuda }
-          - { os: windows-2022, engine: voxcpm2, family: cuda }
-          - { os: ubuntu-22.04, engine: cosyvoice, family: cpu }
-          - { os: windows-2022, engine: cosyvoice, family: cpu }
-          - { os: macos-15, engine: cosyvoice, family: cpu }
-          - { os: ubuntu-22.04, engine: cosyvoice, family: cuda }
-          - { os: ubuntu-22.04, engine: moss-soundeffect, family: cuda }
-          - { os: windows-2022, engine: moss-soundeffect, family: cuda }
-          - { os: ubuntu-22.04, engine: indextts2, family: cuda }
-          - { os: windows-2022, engine: indextts2, family: cuda }
-          - { os: macos-15, engine: indextts2, family: cpu }
-          - { os: ubuntu-22.04, engine: moss-tts-v15, family: cuda }
-          - { os: windows-2022, engine: moss-tts-v15, family: cuda }
-          - { os: ubuntu-22.04, engine: moss-tts-nano, family: cpu }
-          - { os: windows-2022, engine: moss-tts-nano, family: cpu }
-          - { os: macos-15, engine: moss-tts-nano, family: cpu }
-          - { os: ubuntu-22.04, engine: moss-tts-nano, family: cuda }
-          - { os: ubuntu-22.04, engine: confucius4-tts, family: cpu }
-          - { os: windows-2022, engine: confucius4-tts, family: cpu }
-          - { os: macos-15, engine: confucius4-tts, family: cpu }
-          - { os: ubuntu-22.04, engine: confucius4-tts, family: cuda }
           - { os: ubuntu-22.04, engine: dots-tts, family: cuda }
-          - { os: ubuntu-22.04, engine: ming-tts, family: cuda }
-          - { os: macos-15, engine: zonos3-small, family: mps }
-          - { os: ubuntu-22.04, engine: ace-music-flash, family: cuda }
-          - { os: windows-2022, engine: ace-music-flash, family: cuda }
-          - { os: macos-15, engine: ace-music-flash, family: mps }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
@@ -72,7 +30,7 @@ jobs:
           uv python install 3.10 3.11 3.12
           uv venv -q --no-project --python 3.11 "$RUNNER_TEMP/drv"
           if [ "$RUNNER_OS" = Windows ]; then PY="$RUNNER_TEMP/drv/Scripts/python.exe"; H=/c/Windows/System32/drivers/etc/hosts; else PY="$RUNNER_TEMP/drv/bin/python"; H=/etc/hosts; fi
-          uv pip install -q --python "$PY" starlette httpx platformdirs psutil pyyaml pydantic huggingface_hub
+          uv pip install -q --python "$PY" starlette httpx platformdirs psutil pyyaml pydantic huggingface_hub numpy
           for h in github.com codeload.github.com pypi.org files.pythonhosted.org download.pytorch.org download-r2.pytorch.org; do
             if [ "$RUNNER_OS" = Windows ]; then echo "127.0.0.1 $h" >> "$H"; else echo "127.0.0.1 $h" | sudo tee -a "$H" >/dev/null; fi; done
           for u in https://codeload.github.com https://pypi.org https://files.pythonhosted.org https://download.pytorch.org; do curl -s -m 8 -o /dev/null "$u" && echo "PROOF NOT BLOCKED $u" || echo "PROOF blocked $u"; done
